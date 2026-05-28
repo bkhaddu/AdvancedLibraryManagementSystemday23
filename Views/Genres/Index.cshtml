@@ -1,0 +1,18 @@
+@model IReadOnlyList<AdvancedLibraryManagementSystem.Models.Genre>
+<h2>Genres</h2>
+<a asp-action="Create" class="btn btn-success mb-2">Add Genre</a>
+<table class="table">
+@foreach (var g in Model)
+{
+<tr>
+<td>@g.Name</td>
+<td><a asp-action="Edit" asp-route-id="@g.Id" class="btn btn-sm btn-warning">Edit</a></td>
+<td>
+<form asp-action="Delete" method="post">
+@Html.AntiForgeryToken()<input type="hidden" name="id" value="@g.Id" />
+<button class="btn btn-sm btn-danger">Delete</button>
+</form>
+</td>
+</tr>
+}
+</table>

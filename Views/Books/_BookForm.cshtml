@@ -1,0 +1,27 @@
+@model AdvancedLibraryManagementSystem.ViewModels.BookFormViewModel
+
+<div class="card card-body">
+    <h4>@(Model.Id == 0 ? "Add Book" : "Edit Book")</h4>
+    <form id="bookForm" method="post" asp-action="CreateOrEdit">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="Id" />
+        <div class="mb-2"><label asp-for="Title"></label><input asp-for="Title" class="form-control" /></div>
+        <div class="mb-2"><label asp-for="PublishedYear"></label><input asp-for="PublishedYear" class="form-control" /></div>
+        <div class="mb-2"><label asp-for="Price"></label><input asp-for="Price" class="form-control" /></div>
+        <div class="mb-2"><label asp-for="AuthorId">Author</label><select asp-for="AuthorId" asp-items="Model.Authors" class="form-select"></select></div>
+        <div class="mb-2"><label>Genres</label><select asp-for="GenreIds" asp-items="Model.Genres" multiple class="form-select"></select></div>
+        <button class="btn btn-primary">Save</button>
+    </form>
+</div>
+
+<script>
+    document.getElementById('bookForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const form = e.target;
+        const body = new FormData(form);
+        const res = await fetch('/Books/CreateOrEdit', { method: 'POST', body });
+        const json = await res.json();
+        alert(json.message);
+        if (json.success) location.reload();
+    });
+</script>

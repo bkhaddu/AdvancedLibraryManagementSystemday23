@@ -1,0 +1,7 @@
+@model AdvancedLibraryManagementSystem.Models.Book
+<h3>@Model.Title</h3>
+<p><strong>Author:</strong> @Model.Author?.Name</p>
+<p><strong>Year:</strong> @Model.PublishedYear</p>
+<p><strong>Price:</strong> @Model.Price.ToString("C")</p>
+<p><strong>Genres:</strong> @string.Join(", ", Model.BookGenres.Select(bg => bg.Genre?.Name))</p>
+<a asp-action="Index" class="btn btn-secondary">Back</a>
